@@ -2,4 +2,4 @@
 
 #include <vector>
 
-int bubble_sort(std::vector<int>& array);
+int bubbleSort(std::vector<int>& array);
