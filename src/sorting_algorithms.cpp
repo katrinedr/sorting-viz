@@ -12,4 +12,5 @@ int bubbleSort(std::vector<int>& array) {
             }
         }
     }
+    return 0;
 }
