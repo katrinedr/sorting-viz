@@ -3,16 +3,19 @@
 #include <vector>
 #include <algorithm>
 
-int drawBars(std::vector<int> values) {
+void drawBars(const std::vector<int> values) {
+    if(values.size() == 0){
+        return;
+    }
     const int screenWidth = GetScreenWidth();
     const int screenHeight = GetScreenHeight();
     const int numberOfBars = values.size();
     const int maxValue = *std::max_element(values.begin(), values.end());
-    const float barWidth = screenWidth / numberOfBars;
+    const float barWidth = (float)screenWidth / numberOfBars;
 
-    for(int index = 0; 0 < numberOfBars; index++) {
-        int barHeight = (values[index] / maxValue) * screenHeight;
-        DrawRectangle(index * screenWidth / numberOfBars,
+    for(int index = 0; index < numberOfBars; index++) {
+        int barHeight = (int)((float)values[index] / maxValue * screenHeight);
+        DrawRectangle(index * barWidth,
                       0, barWidth, barHeight, DARKGRAY);
     }
 }
