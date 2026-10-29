@@ -41,3 +41,9 @@ void Player::update()
         accumulator_ -= 1.0f;
     }
 }
+
+const Step* Player::lastStep() const
+{
+    if(index_ == 0) return nullptr;
+    return &steps_[index_ - 1];
+}
