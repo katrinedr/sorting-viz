@@ -23,3 +23,8 @@ void Player::advance()
     apply_step(display_, steps_[index_]);
     index_++;
 }
+
+void Player::stepOnce() 
+{
+    if(!finished()){ advance();}
+}
