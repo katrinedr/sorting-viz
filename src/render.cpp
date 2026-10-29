@@ -3,7 +3,8 @@
 #include <vector>
 #include <algorithm>
 
-void drawBars(const std::vector<int> values) {
+void drawBars(const std::vector<int> values, const Step* lastStep)
+{
     if(values.size() == 0){
         return;
     }
@@ -15,7 +16,13 @@ void drawBars(const std::vector<int> values) {
 
     for(int index = 0; index < numberOfBars; index++) {
         int barHeight = (int)((float)values[index] / maxValue * screenHeight);
-        DrawRectangle(index * barWidth,
-                      0, barWidth, barHeight, DARKGRAY);
+        if (lastStep)
+        {
+            if(lastStep->index1 == index || (lastStep->index2 == index && lastStep->type != StepType::Write)){
+                DrawRectangle(index * barWidth, 0, barWidth, barHeight, LIGHTGRAY);
+                continue;
+            }
+        }
+        DrawRectangle(index * barWidth, 0, barWidth, barHeight, DARKGRAY);
     }
 }
