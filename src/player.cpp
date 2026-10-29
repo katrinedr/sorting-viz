@@ -17,3 +17,9 @@ void Player::togglePause()
 {
     paused_ = !paused_;
 }
+
+void Player::advance()
+{
+    apply_step(display_, steps_[index_]);
+    index_++;
+}
