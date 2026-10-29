@@ -2,7 +2,7 @@
 #include "step.h"
 #include <vector>
 
-int bubbleSort(std::vector<int> &array, std::vector<Step> steps)
+int bubbleSort(std::vector<int>& array, std::vector<Step>& steps)
 {
     const unsigned int arrayLength = array.size();
     for (int last = arrayLength - 1; last > 0; last--) {
