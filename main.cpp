@@ -24,7 +24,7 @@ int main(){
 
         BeginDrawing();
         ClearBackground(WHITE);
-        drawBars(player.values());
+        drawBars(player.values(), player.lastStep());
         EndDrawing();
     }
     CloseWindow();
