@@ -32,4 +32,12 @@ void Player::stepOnce()
     if(!finished()){ advance();}
 }
 
-void Player::
+void Player::update()
+{
+    if(finished() || paused()){return;}
+    accumulator_ += stepsPerFrame_;
+    while(accumulator_ >= 1.0f && !finished()){
+        advance();
+        accumulator_ -= 1.0f;
+    }
+}
