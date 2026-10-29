@@ -11,6 +11,9 @@ void Player::reset(const std::vector<int>& original, const std::vector<Step>& st
 {
     display_ = original;
     steps_ = steps;
+    index_ = 0;
+    paused_ = false;
+    accumulator_ = 0.0f;
 }
 
 void Player::togglePause()
@@ -28,3 +31,5 @@ void Player::stepOnce()
 {
     if(!finished()){ advance();}
 }
+
+void Player::
