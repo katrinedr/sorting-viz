@@ -15,7 +15,7 @@ struct Step
     int index2;
 };
 
-void apply_step(std::vector<int>& array, const Step& step){
+inline void apply_step(std::vector<int>& array, const Step& step){
     switch (step.type){
         case StepType::Compare: break;
         case StepType::Swap:
