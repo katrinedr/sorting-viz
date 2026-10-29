@@ -22,6 +22,7 @@ FetchContent_MakeAvailable(raylib)
 add_library(my_bib ${SOURCE_FILES})  
 
 target_include_directories(my_bib PUBLIC include)
+target_link_libraries(my_bib PRIVATE raylib)
 
 add_executable(main main.cpp)
 
