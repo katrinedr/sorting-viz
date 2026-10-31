@@ -23,8 +23,8 @@ int main(){
         player.update();
 
         BeginDrawing();
-        ClearBackground(WHITE);
-        drawBars(player.values(), player.lastStep());
+        ClearBackground(BLACK);
+        drawGradient(player.values(), player.lastStep());
         EndDrawing();
     }
     CloseWindow();
