@@ -3,3 +3,5 @@
 #include "step.h"
 
 void drawBars(const std::vector<int> values, const Step* lastStep);
+
+void drawGradient(const std::vector<int> values, const Step *lastStep);
