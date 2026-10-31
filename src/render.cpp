@@ -32,8 +32,9 @@ void drawGradient(const std::vector<int> values, const Step *lastStep)
     if(values.size() == 0) return;
     const int numberOfSquares = values.size();
     const int maxValue = *std::max_element(values.begin(), values.end());
-    const float squareSize = (GetScreenWidth() / numberOfSquares);
-    const float squaresYPos = ((GetScreenHeight() / 2) - (squareSize));
+    const float rectWidth = (GetScreenWidth() / numberOfSquares);
+    const float rectHeight = 4 * rectWidth;
+    const float squaresYPos = ((GetScreenHeight() / 2) - (rectHeight / 2));
 
         for (int index = 0; index <= numberOfSquares; index++)
     {
@@ -44,13 +45,13 @@ void drawGradient(const std::vector<int> values, const Step *lastStep)
         {
             if (lastStep->index1 == index || (lastStep->index2 == index && lastStep->type != StepType::Write))
             {
-                DrawRectangle(index * squareSize, squaresYPos, squareSize, squareSize * 2, thisColor);
+                DrawRectangle(index * rectWidth, squaresYPos, rectWidth, rectHeight, thisColor);
 
-                Rectangle border = {index * squareSize, squaresYPos, squareSize, squareSize * 2};
+                Rectangle border = {index * rectWidth, squaresYPos, rectWidth, rectHeight};
                 DrawRectangleLinesEx(border, 4.0f, WHITE);
                 continue;
             }
         }
-        DrawRectangle(index * squareSize, squaresYPos, squareSize, squareSize * 2, thisColor);
+        DrawRectangle(index * rectWidth, squaresYPos, rectWidth, rectHeight, thisColor);
     }
 }
