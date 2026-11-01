@@ -34,11 +34,15 @@ void selectionSort(std::vector<int> &array, std::vector<Step> &steps)
         int smallestElementPos = index;
         for (int restIndex = index + 1; restIndex < arrayLength; restIndex++)
         {
+            steps.push_back({StepType::Compare, index, restIndex});
+
             if(array[restIndex] < array[smallestElementPos])
             {
-                smallestElementPos = array[restIndex];
+                smallestElementPos = restIndex;
             }
         }
+        steps.push_back({StepType::Swap, index, smallestElementPos});
+
         int temp = array[index];
         array[index] = array[smallestElementPos];
         array[smallestElementPos] = temp;
