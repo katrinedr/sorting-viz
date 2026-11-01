@@ -3,7 +3,9 @@
 #include <vector>
 #include "step.h"
 
-int swapValues(std::vector<int> &array, int index1, int index2);
+void swapValues(std::vector<int> &array, int index1, int index2);
+
+int partition(std::vector<int> &array, int startIndex, int endIndex, int position);
 
 int bubbleSort(std::vector<int> &array, std::vector<Step> &steps);
 
