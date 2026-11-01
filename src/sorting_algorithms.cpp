@@ -13,6 +13,7 @@ int partition(std::vector<int> &array, std::vector<Step> &steps, int startIndex,
 {
     int pivotValue = array[position];
 
+    steps.push_back({StepType::Swap, startIndex, position});
     swapValues(array, startIndex, position);
 
     int lowerBound = startIndex + 1;
@@ -22,20 +23,25 @@ int partition(std::vector<int> &array, std::vector<Step> &steps, int startIndex,
     {
         while(array[lowerBound] < pivotValue)
         {
+            steps.push_back({StepType::Compare, lowerBound, startIndex});
             lowerBound++;
         }
         while(array[upperBound] > pivotValue)
         {
+            steps.push_back({StepType::Compare, upperBound, startIndex});
             upperBound--;
         }
         if(lowerBound < upperBound)
         {
+            steps.push_back({StepType::Swap, lowerBound, upperBound});
             swapValues(array, lowerBound, upperBound);
             lowerBound++;
             upperBound--;
         }
     }
+    steps.push_back({StepType::Swap, startIndex, lowerBound - 1});
     swapValues(array, startIndex, lowerBound - 1);
+
     return lowerBound;
 }
 
@@ -86,7 +92,7 @@ void quickSort(std::vector<int> &array, std::vector<Step> &steps, int startIndex
         return;
     }
 
-    int pivotIndex = partition(array, startIndex, endIndex, (startIndex + endIndex) / 2);
+    int pivotIndex = partition(array, steps, startIndex, endIndex, (startIndex + endIndex) / 2);
 
     if(startIndex < pivotIndex)
     {
