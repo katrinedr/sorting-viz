@@ -2,6 +2,13 @@
 #include "step.h"
 #include <vector>
 
+void swapValues(std::vector<int> &array, int index1, int index2)
+{
+    int temp = array[index1];
+    array[index1] = array[index2];
+    array[index2] = temp;
+}
+
 int bubbleSort(std::vector<int> &array, std::vector<Step> &steps)
 {
     const unsigned int arrayLength = array.size();
@@ -9,17 +16,13 @@ int bubbleSort(std::vector<int> &array, std::vector<Step> &steps)
     {
         for (int index = 0; index < last; index++)
         {
-
             steps.push_back({StepType::Compare, index, index + 1});
 
             if (array[index + 1] < array[index])
             {
-
                 steps.push_back({StepType::Swap, index, index + 1});
 
-                int temp = array[index + 1];
-                array[index + 1] = array[index];
-                array[index] = temp;
+                swapValues(array, index, index + 1);
             }
         }
     }
@@ -43,8 +46,6 @@ void selectionSort(std::vector<int> &array, std::vector<Step> &steps)
         }
         steps.push_back({StepType::Swap, index, smallestElementPos});
 
-        int temp = array[index];
-        array[index] = array[smallestElementPos];
-        array[smallestElementPos] = temp;
+        swapValues(array, index, smallestElementPos);
     }
 }
