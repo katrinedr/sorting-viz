@@ -36,7 +36,7 @@ void drawGradient(const std::vector<int> values, const Step *lastStep)
     const float rectHeight = 4 * rectWidth;
     const float squaresYPos = ((GetScreenHeight() / 2) - (rectHeight / 2));
 
-        for (int index = 0; index <= numberOfSquares; index++)
+    for (int index = 0; index < numberOfSquares; index++)
     {
         unsigned char colorValue = (unsigned char)((float)255 / maxValue * values[index]);
         Color thisColor = {112, colorValue, 161, 255};
