@@ -26,8 +26,13 @@ int main(){
         player.update();
 
         BeginDrawing();
+
         ClearBackground(BLACK);
+
+        DrawText(TextFormat("Bubble Sort"), 20, 500, 50, RAYWHITE);
+
         drawGradient(player.values(), player.lastStep());
+
         EndDrawing();
     }
     CloseWindow();
