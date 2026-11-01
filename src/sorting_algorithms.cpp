@@ -17,32 +17,32 @@ int partition(std::vector<int> &array, std::vector<Step> &steps, int startIndex,
     swapValues(array, startIndex, position);
 
     int lowerBound = startIndex + 1;
-    int upperBound = endIndex - 1;
+    int upperBound = endIndex;
 
-    while(lowerBound < upperBound)
+    while(true)
     {
-        while(array[lowerBound] < pivotValue)
+        while(array[lowerBound] < pivotValue && lowerBound <= upperBound)
         {
-            steps.push_back({StepType::Compare, lowerBound, startIndex});
+            //steps.push_back({StepType::Compare, lowerBound, startIndex});
             lowerBound++;
         }
-        while(array[upperBound] > pivotValue)
+        while (array[upperBound] > pivotValue && lowerBound <= upperBound)
         {
-            steps.push_back({StepType::Compare, upperBound, startIndex});
+            //steps.push_back({StepType::Compare, upperBound, startIndex});
             upperBound--;
         }
-        if(lowerBound < upperBound)
-        {
-            steps.push_back({StepType::Swap, lowerBound, upperBound});
-            swapValues(array, lowerBound, upperBound);
-            lowerBound++;
-            upperBound--;
-        }
+        if(lowerBound >= upperBound) break;
+        
+        steps.push_back({StepType::Swap, lowerBound, upperBound});
+        swapValues(array, lowerBound, upperBound);
+        lowerBound++;
+        upperBound--;
     }
-    steps.push_back({StepType::Swap, startIndex, lowerBound - 1});
-    swapValues(array, startIndex, lowerBound - 1);
 
-    return lowerBound;
+    steps.push_back({StepType::Swap, startIndex, lowerBound - 1});
+    swapValues(array, startIndex, upperBound);
+
+    return upperBound;
 }
 
 int bubbleSort(std::vector<int> &array, std::vector<Step> &steps)
@@ -88,7 +88,7 @@ void selectionSort(std::vector<int> &array, std::vector<Step> &steps)
 
 void quickSort(std::vector<int> &array, std::vector<Step> &steps, int startIndex, int endIndex)
 {
-    if (startIndex >= endIndex - 1){
+    if (startIndex >= endIndex){
         return;
     }
 
@@ -96,7 +96,7 @@ void quickSort(std::vector<int> &array, std::vector<Step> &steps, int startIndex
 
     if(startIndex < pivotIndex)
     {
-        quickSort(array, steps, startIndex, pivotIndex);
+        quickSort(array, steps, startIndex, pivotIndex - 1);
     }
     if(endIndex > pivotIndex)
     {
