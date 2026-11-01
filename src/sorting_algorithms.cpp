@@ -9,7 +9,7 @@ void swapValues(std::vector<int> &array, int index1, int index2)
     array[index2] = temp;
 }
 
-int partition(std::vector<int> &array, int startIndex, int endIndex, int position)
+int partition(std::vector<int> &array, std::vector<Step> &steps, int startIndex, int endIndex, int position)
 {
     int pivotValue = array[position];
 
@@ -80,4 +80,20 @@ void selectionSort(std::vector<int> &array, std::vector<Step> &steps)
     }
 }
 
+void quickSort(std::vector<int> &array, std::vector<Step> &steps, int startIndex, int endIndex)
+{
+    if (startIndex >= endIndex - 1){
+        return;
+    }
 
+    int pivotIndex = partition(array, startIndex, endIndex, (startIndex + endIndex) / 2);
+
+    if(startIndex < pivotIndex)
+    {
+        quickSort(array, steps, startIndex, pivotIndex);
+    }
+    if(endIndex > pivotIndex)
+    {
+        quickSort(array, steps, pivotIndex + 1, endIndex);
+    }
+}
