@@ -60,25 +60,30 @@ void drawCircles(const std::vector<int> values, const Step *lastStep)
 {
     const int numberOfCircles = values.size();
     const int maxValue = *std::max_element(values.begin(), values.end());
-    const int maxRadius = 300;
-    const int minRadius = maxRadius / 2;
+    const float maxRadius = 150.0;
+    const float minRadius = maxRadius / 1.75;
     const int xPos = 150;
-    int yPos = 150;
+    int yPos = maxRadius;
 
     for (int index = 0; index < numberOfCircles; index++)
     {
         unsigned char colorValue = (unsigned char)((float)255 / maxValue * values[index]);
         Color thisColor = {112, colorValue, 161, 255};
 
-        int thisRadius = minRadius + ((maxRadius - minRadius) * (values[index] / maxValue));
+        float thisRadius = minRadius + ((maxRadius - minRadius) * ((float)values[index] / maxValue));
         
-        if (lastStep->index1 == index || (lastStep->index2 == index && lastStep->type != StepType::Write))
+        if(lastStep)
         {
-            DrawCircle(xPos, yPos, thisRadius, thisColor);
+            if (lastStep->index1 == index || (lastStep->index2 == index && lastStep->type != StepType::Write))
+            {
+                DrawCircle(xPos, yPos, thisRadius, thisColor);
+    
+                Vector2 circleCenter = {xPos, yPos};
+                DrawCircleLinesEx(circleCenter, thisRadius, 2.0f, WHITE);
 
-            Vector2 circleCenter = {xPos, yPos};
-            DrawCircleLinesEx(circleCenter, thisRadius, 4.0f, WHITE);
-            continue;
+                yPos += thisRadius;
+                continue;
+            }
         }
         DrawCircle(xPos, yPos, thisRadius, thisColor);
         yPos += thisRadius;
