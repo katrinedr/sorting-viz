@@ -23,12 +23,12 @@ int partition(std::vector<int> &array, std::vector<Step> &steps, int startIndex,
     {
         while(array[lowerBound] < pivotValue && lowerBound <= upperBound)
         {
-            //steps.push_back({StepType::Compare, lowerBound, startIndex});
+            steps.push_back({StepType::Compare, lowerBound, startIndex});
             lowerBound++;
         }
         while (array[upperBound] > pivotValue && lowerBound <= upperBound)
         {
-            //steps.push_back({StepType::Compare, upperBound, startIndex});
+            steps.push_back({StepType::Compare, upperBound, startIndex});
             upperBound--;
         }
         if(lowerBound >= upperBound) break;
@@ -45,7 +45,7 @@ int partition(std::vector<int> &array, std::vector<Step> &steps, int startIndex,
     return upperBound;
 }
 
-int bubbleSort(std::vector<int> &array, std::vector<Step> &steps)
+void bubbleSort(std::vector<int> &array, std::vector<Step> &steps)
 {
     const unsigned int arrayLength = array.size();
     for (int last = arrayLength - 1; last > 0; last--)
@@ -62,7 +62,6 @@ int bubbleSort(std::vector<int> &array, std::vector<Step> &steps)
             }
         }
     }
-    return 0;
 }
 
 void selectionSort(std::vector<int> &array, std::vector<Step> &steps)
@@ -86,7 +85,11 @@ void selectionSort(std::vector<int> &array, std::vector<Step> &steps)
     }
 }
 
-void quickSort(std::vector<int> &array, std::vector<Step> &steps, int startIndex, int endIndex)
+void quickSort(std::vector<int> &array, std::vector<Step> &steps){
+    quickSortAlgo(array, steps, 0, array.size() - 1);
+}
+
+void quickSortAlgo(std::vector<int> &array, std::vector<Step> &steps, int startIndex, int endIndex)
 {
     if (startIndex >= endIndex){
         return;
@@ -96,10 +99,10 @@ void quickSort(std::vector<int> &array, std::vector<Step> &steps, int startIndex
 
     if(startIndex < pivotIndex)
     {
-        quickSort(array, steps, startIndex, pivotIndex - 1);
+        quickSortAlgo(array, steps, startIndex, pivotIndex - 1);
     }
     if(endIndex > pivotIndex)
     {
-        quickSort(array, steps, pivotIndex + 1, endIndex);
+        quickSortAlgo(array, steps, pivotIndex + 1, endIndex);
     }
 }
