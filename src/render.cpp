@@ -56,13 +56,13 @@ void drawGradient(const std::vector<int> values, const Step *lastStep)
     }
 }
 
-void drawCircles(const std::vector<int> values, const Step *lastStep)
+void drawCircles(const std::vector<int> values, const Step *lastStep, Rectangle area)
 {
     const int numberOfCircles = values.size();
     const int maxValue = *std::max_element(values.begin(), values.end());
-    const float maxRadius = 150.0;
-    const float minRadius = maxRadius / 1.75;
-    const int xPos = 150;
+    const float maxRadius = area.width;
+    const float minRadius = maxRadius / 1.8;
+    const int xPos = area.x + (area.width / 2);
     int yPos = maxRadius;
 
     for (int index = 0; index < numberOfCircles; index++)
