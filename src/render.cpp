@@ -55,3 +55,32 @@ void drawGradient(const std::vector<int> values, const Step *lastStep)
         DrawRectangle(index * rectWidth, squaresYPos, rectWidth, rectHeight, thisColor);
     }
 }
+
+void drawCircles(const std::vector<int> values, const Step *lastStep)
+{
+    const int numberOfCircles = values.size();
+    const int maxValue = *std::max_element(values.begin(), values.end());
+    const int maxRadius = 300;
+    const int minRadius = maxRadius / 2;
+    const int xPos = 150;
+    int yPos = 150;
+
+    for (int index = 0; index < numberOfCircles; index++)
+    {
+        unsigned char colorValue = (unsigned char)((float)255 / maxValue * values[index]);
+        Color thisColor = {112, colorValue, 161, 255};
+
+        int thisRadius = minRadius + ((maxRadius - minRadius) * (values[index] / maxValue));
+        
+        if (lastStep->index1 == index || (lastStep->index2 == index && lastStep->type != StepType::Write))
+        {
+            DrawCircle(xPos, yPos, thisRadius, thisColor);
+
+            Vector2 circleCenter = {xPos, yPos};
+            DrawCircleLinesEx(circleCenter, thisRadius, 4.0f, WHITE);
+            continue;
+        }
+        DrawCircle(xPos, yPos, thisRadius, thisColor);
+        yPos += thisRadius;
+    }
+}
