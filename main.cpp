@@ -45,6 +45,15 @@ int main(){
             for(auto& s : sorter){ s.player.togglePause(); }
         }
 
+        if (IsKeyPressed(KEY_R))
+        {
+            for (auto &s : sorter)
+            {
+                std::random_shuffle(randomArray2.begin(), randomArray2.end());
+                s.prepare(randomArray2);
+            }
+        }
+
         for (auto& s : sorter)
         {
             s.player.update();
