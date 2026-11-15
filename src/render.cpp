@@ -60,7 +60,7 @@ void drawCircles(const std::vector<int> values, const Step *lastStep, Rectangle 
 {
     const int numberOfCircles = values.size();
     const int maxValue = *std::max_element(values.begin(), values.end());
-    const float maxRadius = area.width;
+    const float maxRadius = area.width / 2;
     const float minRadius = maxRadius / 1.8;
     const int xPos = area.x + (area.width / 2);
     int yPos = maxRadius;
