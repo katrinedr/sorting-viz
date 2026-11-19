@@ -6,7 +6,7 @@
 #include <bits/stdc++.h>
 
 struct Sorter {
-    const std::string name;
+    const char* name;
     SortFn algorithm;
     Player player;
 
@@ -37,7 +37,7 @@ int main(){
         s.prepare(randomArray2);
     }
 
-    InitWindow(1200, 1800, "Sorting Algorithm Visualizer");
+    InitWindow(1600, 1800, "Sorting Algorithm Visualizer");
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
@@ -47,9 +47,9 @@ int main(){
 
         if (IsKeyPressed(KEY_R))
         {
+            std::random_shuffle(randomArray2.begin(), randomArray2.end());
             for (auto &s : sorter)
             {
-                std::random_shuffle(randomArray2.begin(), randomArray2.end());
                 s.prepare(randomArray2);
             }
         }
@@ -63,14 +63,15 @@ int main(){
 
         ClearBackground(BLACK);
 
-        //DrawText(TextFormat("xxx Sort"), 20, 500, 50, RAYWHITE);
+        //
 
         float areaWidth = GetScreenWidth() / sorter.size();
 
         for(int index = 0; index < sorter.size(); index++){
-            Rectangle area = {index * areaWidth, 0, areaWidth, GetScreenHeight()};
+            Rectangle area = {index * areaWidth, 0, areaWidth, GetScreenHeight() - 200};
 
             drawCircles(sorter[index].player.values(), sorter[index].player.lastStep(), area);
+            DrawText(TextFormat(sorter[index].name), index * areaWidth + 50, area.height, 50, RAYWHITE);
         }
 
         EndDrawing();
