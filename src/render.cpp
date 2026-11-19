@@ -60,17 +60,18 @@ void drawCircles(const std::vector<int> values, const Step *lastStep, Rectangle 
 {
     const int numberOfCircles = values.size();
     const int maxValue = *std::max_element(values.begin(), values.end());
-    const float maxRadius = area.width / 2;
-    const float minRadius = (area.height - (2 * maxRadius)) / (numberOfCircles + (numberOfCircles * (numberOfCircles + 1) / (2 * numberOfCircles)) - 1);
-    const int xPos = area.x + (area.width / 2);
-    int yPos = maxRadius;
+    const int margin = 50;
+    const float minRadius = (area.height - (3 * margin)) / (numberOfCircles + ((numberOfCircles + 1) / 2) + 1 + ((float)values[0] / maxValue));
+    const float maxRadius = 2 * minRadius;
+    const float xPos = area.x + (area.width / 2);
+    float yPos = margin + minRadius + (((float)values[0] / maxValue) * minRadius);
 
     for (int index = 0; index < numberOfCircles; index++)
     {
         unsigned char colorValue = (unsigned char)((float)255 / maxValue * values[index]);
         Color thisColor = {112, colorValue, 161, 255};
 
-        float thisRadius = minRadius + ((maxRadius - minRadius) * ((float)values[index] / maxValue));
+        float thisRadius = minRadius + (minRadius * ((float)values[index] / maxValue));
         
         if(lastStep)
         {
